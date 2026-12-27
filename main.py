@@ -14,9 +14,15 @@ ENTRY = (
 
 
 def checked_entry() -> str:
-    """Return the entry after confirming it fits the 1-160 character gate."""
+    """Return the entry after confirming it fits the 1-160 character gate.
+
+    The winning line is exactly 91 characters; pin that length so an
+    accidental edit to the line fails loudly instead of shipping.
+    """
     if not 1 <= len(ENTRY) <= 160:
         raise ValueError(f"entry length {len(ENTRY)} outside 1-160")
+    if len(ENTRY) != 91:
+        raise ValueError(f"entry length {len(ENTRY)} is not the winning 91")
     if "\n" in ENTRY or "\r" in ENTRY:
         raise ValueError("entry must be a single line")
     return ENTRY
